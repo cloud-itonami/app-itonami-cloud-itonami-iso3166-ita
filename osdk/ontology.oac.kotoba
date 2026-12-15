@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-ita
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.clouditonamiiso3166ita.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-ita")
+  (:iri-base "https://itonami.cloud/ns/cloud-itonami-iso3166-ita#")
+
+  (class :cloud-itonami-iso3166-ita/StatuteFact
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-ita/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-ita/entityId)
+    (:required [:cloud-itonami-iso3166-ita/entityId :cloud-itonami-iso3166-ita/iso3Code :cloud-itonami-iso3166-ita/statuteCategory :cloud-itonami-iso3166-ita/sourceUrl :cloud-itonami-iso3166-ita/retrievedAt :cloud-itonami-iso3166-ita/summaryText :cloud-itonami-iso3166-ita/verified])
+    (:invariant "Every StatuteFact must have a non-empty sourceUrl and a retrievedAt timestamp; summaryText must not contain claims beyond what the cited sou")
+    (:meaning "Invariant enforcer"))
+
+  (class :cloud-itonami-iso3166-ita/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-ita/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-ita/entityId)
+    (:required [:cloud-itonami-iso3166-ita/entityId :cloud-itonami-iso3166-ita/iso3Code :cloud-itonami-iso3166-ita/entryType :cloud-itonami-iso3166-ita/entryName :cloud-itonami-iso3166-ita/sourceUrl :cloud-itonami-iso3166-ita/retrievedAt :cloud-itonami-iso3166-ita/summaryText])
+    (:invariant "A CultureCatalogEntry with specBasisConfirmed=false must not be referenced by any downstream compliance decision; entries without a cited so")
+    (:meaning "Invariant enforcer"))
+
+  (class :cloud-itonami-iso3166-ita/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-ita/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-ita/entityId)
+    (:required [:cloud-itonami-iso3166-ita/entityId :cloud-itonami-iso3166-ita/phaseName :cloud-itonami-iso3166-ita/phaseOrder :cloud-itonami-iso3166-ita/status :cloud-itonami-iso3166-ita/startedAt :cloud-itonami-iso3166-ita/completedAt :cloud-itonami-iso3166-ita/isBlocking])
+    (:invariant "Phases linked to a MarketEntryRegistry must form a totally ordered sequence by phaseOrder; no phase may be completed before its predecessor.")
+    (:meaning "Workflow invariant"))
+
+  (class :cloud-itonami-iso3166-ita/MarketEntryRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-ita/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-ita/entityId)
+    (:required [:cloud-itonami-iso3166-ita/entityId :cloud-itonami-iso3166-ita/operatorIdentifier :cloud-itonami-iso3166-ita/iso3Code :cloud-itonami-iso3166-ita/registrationDate :cloud-itonami-iso3166-ita/complianceScore :cloud-itonami-iso3166-ita/euEstablishmentMissing :cloud-itonami-iso3166-ita/pivaUnverified])
+    (:invariant "Every GovernanceOperation must carry a non-empty auditTrailHash; operations targeting a MarketEntryPhase must reference a phase that exists")
+    (:meaning "Audit invariant"))
+
+  (class :cloud-itonami-iso3166-ita/GovernanceOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:cloud-itonami-iso3166-ita/DomainGovernedArtifact])
+    (:primary-key :cloud-itonami-iso3166-ita/entityId)
+    (:required [:cloud-itonami-iso3166-ita/entityId :cloud-itonami-iso3166-ita/operationType :cloud-itonami-iso3166-ita/targetEntityId :cloud-itonami-iso3166-ita/executedAt :cloud-itonami-iso3166-ita/outcome :cloud-itonami-iso3166-ita/auditTrailHash])
+    (:invariant "A MarketEntryRegistry with euEstablishmentMissing=true or pivaUnverified=true must have a complianceScore below the threshold and cannot adv")
+    (:meaning "Business rule"))
+
+  (relation :cloud-itonami-iso3166-ita/statuteFactForRegistry
+    (:from :cloud-itonami-iso3166-ita/StatuteFact)
+    (:to :cloud-itonami-iso3166-ita/MarketEntryRegistry)
+    (:foreign-key :cloud-itonami-iso3166-ita/entityId))
+
+  (relation :cloud-itonami-iso3166-ita/cultureEntryForRegistry
+    (:from :cloud-itonami-iso3166-ita/CultureCatalogEntry)
+    (:to :cloud-itonami-iso3166-ita/MarketEntryRegistry)
+    (:foreign-key :cloud-itonami-iso3166-ita/entityId))
+
+  (relation :cloud-itonami-iso3166-ita/phaseInRegistry
+    (:from :cloud-itonami-iso3166-ita/MarketEntryPhase)
+    (:to :cloud-itonami-iso3166-ita/MarketEntryRegistry)
+    (:foreign-key :cloud-itonami-iso3166-ita/entityId))
+
+  (relation :cloud-itonami-iso3166-ita/governanceTargetsPhase
+    (:from :cloud-itonami-iso3166-ita/GovernanceOperation)
+    (:to :cloud-itonami-iso3166-ita/MarketEntryPhase)
+    (:foreign-key :cloud-itonami-iso3166-ita/entityId))
+
+  (relation :cloud-itonami-iso3166-ita/governanceReviewsRegistry
+    (:from :cloud-itonami-iso3166-ita/GovernanceOperation)
+    (:to :cloud-itonami-iso3166-ita/MarketEntryRegistry)
+    (:foreign-key :cloud-itonami-iso3166-ita/entityId))
+
+  (action :cloud-itonami-iso3166-ita/verify-statute-fact
+    (:target :cloud-itonami-iso3166-ita/StatuteFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a statute fact as verified after confirming its source URL was fetched and the summary matches the cited source."))
+
+  (action :cloud-itonami-iso3166-ita/register-market-entry
+    (:target :cloud-itonami-iso3166-ita/MarketEntryRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry registry record for a public-sector operator, initializing compliance flags and registration date."))
+
+  (action :cloud-itonami-iso3166-ita/advance-market-entry-phase
+    (:target :cloud-itonami-iso3166-ita/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a market-entry phase from in-progress to completed, recording the completion timestamp."))
+
+  (action :cloud-itonami-iso3166-ita/execute-governance-operation
+    (:target :cloud-itonami-iso3166-ita/GovernanceOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an auditable governance operation (approve, reject, escalate) against a target entity with audit trail hash."))
+
+  (action :cloud-itonami-iso3166-ita/flag-eu-establishment-missing
+    (:target :cloud-itonami-iso3166-ita/MarketEntryRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the euEstablishmentMissing flag on a registry record when EU establishment documentation cannot be confirmed."))
+
+)
