@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-ita" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.clouditonamiiso3166ita" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166ita" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Ita" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Italy Market-Entry Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for Italy's public-sector market-entry and procurement compliance service, covering statute facts, regional-culture catalogs, market-entry phases, and governance operations under ISO 3166 ITA" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/cloud-itonami-iso3166-ita-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-ITA Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-ITA: cloud-itonami-iso3166-ita" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166ItaToRepositoryAnchor",
+    "fromObject": "Iso3166ItaSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166ItaToCanonicalParent",
+    "fromObject": "Iso3166ItaSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-ita-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "StatuteFact": "entityId",
-  "CultureCatalogEntry": "entityId",
-  "MarketEntryPhase": "entityId",
-  "MarketEntryRegistry": "entityId",
-  "GovernanceOperation": "entityId"
+  "Iso3166ItaSchemeEntry": "schemeEntryId",
+  "Iso3166ItaConceptNode": "conceptNodeId",
+  "Iso3166ItaCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166ItaReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "verify-statute-fact": {
-    "objectType": "StatuteFact",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166ItaSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "register-market-entry": {
-    "objectType": "MarketEntryRegistry",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Iso3166ItaConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "advance-market-entry-phase": {
-    "objectType": "MarketEntryPhase",
-    "primaryKey": "entityId"
-  },
-  "execute-governance-operation": {
-    "objectType": "GovernanceOperation",
-    "primaryKey": "entityId"
-  },
-  "flag-eu-establishment-missing": {
-    "objectType": "MarketEntryRegistry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166ItaCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

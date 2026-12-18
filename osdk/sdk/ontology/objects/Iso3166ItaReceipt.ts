@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryRegistry } from './MarketEntryRegistry.js';
+import type { Iso3166ItaSchemeEntry } from './Iso3166ItaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteFact {
+export namespace Iso3166ItaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3Code'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'statuteCategory'
-    | 'summaryText'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verified';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly registryRecords: MarketEntryRegistry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166ItaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace StatuteFact {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,33 +70,39 @@ export namespace StatuteFact {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iso3Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteCategory'
+     *   display name: 'RootCid'
      */
-    readonly statuteCategory: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SummaryText'
+     *   display name: 'SchemeEntryId'
      */
-    readonly summaryText: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace StatuteFact {
     /**
      *   property status: active
      *
-     *   display name: 'Verified'
+     *   display name: 'VerifiedAt'
      */
-    readonly verified: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteFact, StatuteFact.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ItaReceipt, Iso3166ItaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteFact.Props = keyof StatuteFact.Props,
-  > = $Osdk.Instance<StatuteFact, OPTIONS, K>;
+    K extends keyof Iso3166ItaReceipt.Props = keyof Iso3166ItaReceipt.Props,
+  > = $Osdk.Instance<Iso3166ItaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteFact.Props = keyof StatuteFact.Props,
+    K extends keyof Iso3166ItaReceipt.Props = keyof Iso3166ItaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteFact extends $ObjectTypeDefinition {
+export interface Iso3166ItaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteFact';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166ItaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteFact.ObjectSet;
-    props: StatuteFact.Props;
-    linksType: StatuteFact.Links;
-    strictProps: StatuteFact.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StatuteFact';
-    description: 'A single sourced legal or regulatory fact from the Italian statute catalog, keyed by uppercase ISO3 code, with provenance citation.';
-    displayName: 'Statute Fact';
+    objectSet: Iso3166ItaReceipt.ObjectSet;
+    props: Iso3166ItaReceipt.Props;
+    linksType: Iso3166ItaReceipt.Links;
+    strictProps: Iso3166ItaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166ItaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-ITA.';
+    displayName: 'ISO3166-ITA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface StatuteFact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registryRecords: $ObjectMetadata.Link<MarketEntryRegistry, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166ItaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface StatuteFact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,33 +205,39 @@ export interface StatuteFact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3Code'
+       *   display name: 'OntologyVerificationState'
        */
-      iso3Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'ReceiptId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteCategory'
+       *   display name: 'RootCid'
        */
-      statuteCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SummaryText'
+       *   display name: 'SchemeEntryId'
        */
-      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface StatuteFact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verified'
+       *   display name: 'VerifiedAt'
        */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteFact';
+    rid: 'ri.Iso3166ItaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteFact = {
+export const Iso3166ItaReceipt = {
   type: 'object',
-  apiName: 'StatuteFact',
+  apiName: 'Iso3166ItaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteFact',
+    rid: 'ri.Iso3166ItaReceipt',
   },
-} satisfies StatuteFact & { internalDoNotUseMetadata: { rid: string } } as StatuteFact;
+} satisfies Iso3166ItaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166ItaReceipt;
